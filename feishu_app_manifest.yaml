@@ -1,0 +1,112 @@
+# 飞书小程序应用清单文件
+# 塑料物流包装外贸口语训练营 - Feishu微应用
+# 版本：1.0.0
+
+app_id: cli_xxxxxxxxxxxxxxxx  # 飞书开发者平台生成的AppID，需要替换
+app_name: 塑料物流包装外贸口语训练营
+app_name_en: Plastic Packaging Foreign Trade Oral Training
+app_version: 1.0.0
+app_desc: "30天、每天15分钟的外贸口语对话训练应用，专门针对塑料物流包装行业外贸人员"
+app_desc_en: "30-day, 15-min daily foreign trade oral training app specifically for plastic packaging industry sales personnel."
+
+# 功能配置
+features:
+  - name: 口语对话训练
+    enable: true
+    description: "基于Web Speech API的实时英文口语对话练习"
+  - name: 30天课程体系
+    enable: true
+    description: "从基础知识到高级商务谈判的完整渐进课程"
+  - name: 进度跟踪
+    enable: true
+    description: "自动记录学习进度和口语表现"
+  - name: 离线支持
+    enable: true
+    description: "支持离线学习，进度保存在本地"
+
+# 页面配置
+pages:
+  home:
+    path: "/training_app.html"
+    title: "训练主页"
+    navigationBarTitleText: "口语训练营"
+
+# 权限配置
+permissions:
+  required:
+    - storage.local
+    - device.microphone
+    - system.browser
+
+# 飞书环境适配配置
+feishu_config:
+  min_version: "6.0.0"
+  support_versions:
+    - "6.0.0"
+    - "6.5.0"
+    - "7.0.0"
+  auto_update: true
+  container_mode: embedded
+  window:
+    backgroundTextStyle: "light"
+    navigationBarTextStyle: "black"
+
+# 小程序入口
+entrypoint: training_app.html
+
+# 开发者信息
+creator:
+  name: "05号龙虾博士"
+  email: "contact@ugetpackaging.com"
+  organization: "优盖特塑胶科技"
+  version_history:
+    - version: "1.0.0"
+      date: "2026-03-25"
+      changes:
+        - "初始版本发布"
+        - "包含30天口语对话课程"
+        - "集成Web Speech API语音识别"
+        - "完整的进度跟踪系统"
+
+# 部署配置
+deployment:
+  build_dest: "./dist/"
+  public_path: "/"
+  assets_dir: "assets/"
+  upload_server: "https://open.feishu.cn"
+
+# 接口配置（如果有后台接口）
+apis:
+  local_api: false
+  external_apis:
+    - name: "百度语音识别（备选）"
+      url: "https://api.aip.baidubce.com"
+      usage: "备用语音识别服务"
+    - name: "腾讯云翻译"
+      url: "https://tmt.tencentcloudapi.com"
+      usage: "实时翻译服务（未来扩展）"
+
+# 数据合规
+data_compliance:
+  privacy_policy: true
+  data_local_storage: true
+  no_cloud_sync: true
+  gdpr_compliant: true
+
+# 多语言支持
+i18n:
+  default_language: "zh_CN"
+  supported_languages:
+    - "zh_CN"
+    - "en_US"
+  auto_detect: true
+  fallback_language: "zh_CN"
+
+# 打包信息
+build:
+  target: "feishu"
+  minify: true
+  sourcemap: false
+  bundle_analyzer: false
+  output_name: "plastic-packaging-oral-training"
+  version_code: 100
